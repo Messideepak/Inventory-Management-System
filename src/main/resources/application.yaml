@@ -1,0 +1,51 @@
+server:
+  port: 8080
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 60000
+  web:
+    resources:
+      static-locations: file:./uploads/
+  servlet:
+    multipart:
+      max-request-size: 10MB
+      max-file-size: 10MB
+  application:
+    name: InventoryManagement
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: khanaldeepak174@gmail.com
+    password: glxk jhqx keql qvah
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: 'jdbc:mysql://localhost:3306/inventory_management'
+    username: root
+    password: "!@12Deepak"
+  jpa:
+    hibernate:
+      ddl-auto: none
+    database-platform: org.hibernate.dialect.MySQLDialect
+    show-sql: true
+    database: mysql
+    properties:
+      hibernate:
+        format_sql: true
+liquibase:
+  enabled: true
+  change-log: classpath:db/changelog/changelog-master.yaml
+  contexts: dev
+  
+logging:
+  level:
+    org.hibernate.sql: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBlinder: TRACE
