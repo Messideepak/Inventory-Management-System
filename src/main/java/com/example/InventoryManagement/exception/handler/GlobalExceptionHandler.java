@@ -30,5 +30,20 @@ public ResponseEntity<ApiResponse> handleDuplicateException(DuplicateException e
 
         return new ResponseEntity<>(apiResponse, HttpStatus.INTERNAL_SERVER_ERROR);
     }
+    @ExceptionHandler(InvalidTokenException.class)
+    public ResponseEntity<ApiResponse> handleInvalidException(InvalidTokenException e)
+    {
+        ApiResponse<?> apiResponse= new ApiResponse<>(false, "Something went wrong "+e.getMessage(),
+                HttpStatus.UNAUTHORIZED.value(), LocalDateTime.now());
+        return new ResponseEntity<>(apiResponse, HttpStatus.UNAUTHORIZED);
+    }
+    @ExceptionHandler(NotFoundException.class)
+    public ResponseEntity<ApiResponse<?>> handleNotFoundException(NotFoundException e)
+    {
+        ApiResponse<?> apiResponse= new ApiResponse<>(false, "Something went wrong "+e.getMessage(),
+                HttpStatus.BAD_REQUEST.value(), LocalDateTime.now());
+        return new ResponseEntity<>(apiResponse, HttpStatus.BAD_REQUEST);
+    }
+
 
 }

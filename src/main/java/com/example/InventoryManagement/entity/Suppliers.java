@@ -9,6 +9,7 @@ import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -38,10 +39,12 @@ public class Suppliers {
     @Column(nullable = false)
     private boolean isDeleted=false;
 
-    @OneToMany(mappedBy = "supplier")
-    private List<Product> products;
+    @OneToMany(mappedBy = "supplier",cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<Product> products=  new ArrayList<>();
     @Column(nullable = false)
     private String profilePicture;
+    @Column(nullable = false)
+    private String role;
 
 
 

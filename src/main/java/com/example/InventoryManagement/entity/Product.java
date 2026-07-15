@@ -28,7 +28,7 @@ public class Product {
     private Double price;
     @Column(name="quantity",nullable = false)
     private Integer quantity;
-@ManyToOne
+@ManyToOne(optional = false)
 @JoinColumn(name="supplier_id",nullable = false)
 private Suppliers supplier;
 

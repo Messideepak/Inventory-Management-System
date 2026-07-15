@@ -6,7 +6,8 @@ import com.example.InventoryManagement.dto.RequestProduct;
 import com.example.InventoryManagement.entity.Product;
 import org.springframework.http.ResponseEntity;
 
-public interface ProductInventory {
+public interface
+ProductInventory {
     ResponseEntity<ApiResponse<?>> saveProduct(RequestProduct requestProduct);
     ResponseEntity<ApiResponse<?>>listProduct(PaginationDto paginationDto);
     ResponseEntity<ApiResponse<?>>deleteProduct(Integer id);

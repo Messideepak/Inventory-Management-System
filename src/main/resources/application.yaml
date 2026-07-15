@@ -28,9 +28,9 @@ spring:
             enable: true
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: 'jdbc:mysql://localhost:3306/inventory_management'
-    username: root
-    password: "!@12Deepak"
+    url: 'jdbc:mysql://localhost:3306/inventory_db'
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: none
@@ -42,10 +42,14 @@ spring:
         format_sql: true
 liquibase:
   enabled: true
-  change-log: classpath:db/changelog/changelog-master.yaml
+  change-log: classpath:changelog-master.yaml
+
   contexts: dev
   
 logging:
   level:
     org.hibernate.sql: DEBUG
     org.hibernate.type.descriptor.sql.BasicBlinder: TRACE
+
+jwt:
+  secret: 663918197471be5b00ac83dbcf24d35f8746817edebc4908c5242a7fdc1af7b9

@@ -12,7 +12,7 @@ import java.util.Optional;
 @Repository
 public interface SuppliersRepo  extends JpaRepository<Suppliers, Integer> {
     boolean existsByEmail(String email);
-    Suppliers findByEmail(String email);
+    Optional<Suppliers> findByEmail(String email);
     boolean existsByFullName(String fullName);
     Page<Suppliers> findAll(Pageable pageable);
     @Query("""

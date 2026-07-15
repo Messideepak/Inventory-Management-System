@@ -10,6 +10,7 @@ import org.mapstruct.MappingConstants;
 import org.mapstruct.ReportingPolicy;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 import java.util.Optional;
@@ -17,12 +18,16 @@ import java.util.stream.Collectors;
 
 @Mapper(unmappedTargetPolicy = ReportingPolicy.IGNORE,componentModel = MappingConstants.ComponentModel.SPRING)
 public abstract class SupplierMapper {
+    @Autowired
+    private PasswordEncoder passwordEncoder;
     public Suppliers createUser(RequestSuppliers requestSuppliers) {
         Suppliers suppliers = new Suppliers();
         suppliers.setFullName(requestSuppliers.getFullName());
         suppliers.setEmail(requestSuppliers.getEmail());
         suppliers.setAddress(requestSuppliers.getAddress());
-        suppliers.setPassword(requestSuppliers.getPassword());
+       // suppliers.setPassword(requestSuppliers.getPassword());
+        suppliers.setPassword(passwordEncoder.encode(requestSuppliers.getPassword()));
+        suppliers.setRole("USER");
         return suppliers;
     }
 

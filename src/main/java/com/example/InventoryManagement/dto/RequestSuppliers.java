@@ -18,5 +18,6 @@ public class RequestSuppliers {
     @Email(message="email should be valid")
     private String email;
     private String password;
+    private String role;
 
 }

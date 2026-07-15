@@ -7,12 +7,12 @@ import lombok.Data;
 
 @Data
 public class PaginationDto {
-        @Min(value=0, message = "hhh")
-        @NotNull(message="hhhhhhh")
+        @Min(value=0, message = "page number should be positive")
+        @NotNull(message="page cannot be blank")
         private int page;
 
-        @Min(value=1, message = "hhh")
-        @NotNull(message="hhhhhhh")
+        @Min(value=1, message = "minimum value should be 1")
+        @NotNull(message="size cannot be blank")
         private int size;
 
         private String keyword;

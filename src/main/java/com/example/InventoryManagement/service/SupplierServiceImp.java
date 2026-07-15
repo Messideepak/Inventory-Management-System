@@ -54,12 +54,13 @@ public class SupplierServiceImp implements SupplierInventory {
     @CacheEvict(value="users",allEntries = true)
     public ApiResponse<?> saveSuppliers(RequestSuppliers requestSuppliers, MultipartFile profilePicture) {
 
-        boolean existsByEmail = supplierRepo.existsByFullName(requestSuppliers.getEmail());
+        boolean existsByEmail = supplierRepo.existsByEmail(requestSuppliers.getEmail());
         if (existsByEmail) {
             log.error("Failed to save Suppliers because product already exists");
             throw new DuplicateException("Suppliers with this email already exists");
         }
         Suppliers suppliers = supplierMapper.createUser(requestSuppliers);
+
         if (profilePicture != null&&!profilePicture.isEmpty()) {
             long maxSize= 10*1024*1024;
             if (profilePicture.getSize()>maxSize){
